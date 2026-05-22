@@ -1,0 +1,289 @@
+/* ==========================================================================
+   VCMS Client Portal Theme - Core Configurations
+   ========================================================================== */
+:root {
+    --vcms-canvas: #c6d5e3;       /* Ice Blue Page Canvas Background */
+    --vcms-sidebar: #0d3b66;      /* Deep Navy Theme Header */
+    --vcms-banner: #63849c;       /* Slate Blue Subtext/Accents */
+    --vcms-card: #0b3257;         /* Midnight Blue Interactive Items */
+    --vcms-white: #ffffff;
+    --vcms-border: #d1dbe5;
+    
+    /* Emergency System Alerts (Maroon Red Accents) */
+    --emergency-bg: #fff1f2;
+    --emergency-border: #fca5a5;
+    --emergency-text: #991b1b;
+    --emergency-subtext: #7f1d1d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.vcms-body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--vcms-canvas);
+    color: #1e293b;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   Navigation Bar Styles
+   ========================================================================== */
+.navbar {
+    background-color: var(--vcms-white);
+    border-bottom: 1px solid var(--vcms-border);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand-icon-wrapper {
+    background-color: #f0f4f8;
+    color: var(--vcms-sidebar);
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.brand-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--vcms-sidebar);
+    letter-spacing: -0.025em;
+}
+
+.brand-subtitle {
+    font-size: 0.75rem;
+    color: var(--vcms-banner);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-greeting {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #475569;
+}
+
+.logout-btn {
+    font-size: 0.75rem;
+    background-color: #f1f5f9;
+    color: #475569;
+    font-weight: 600;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.logout-btn:hover {
+    background-color: #e2e8f0;
+    color: #1e293b;
+}
+
+/* ==========================================================================
+   Layout Structures
+   ========================================================================== */
+.main-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+    .main-container {
+        grid-template-columns: 380px 1fr;
+    }
+}
+
+/* ==========================================================================
+   Form Card & Element Styling
+   ========================================================================== */
+.form-card {
+    background-color: var(--vcms-white);
+    border-radius: 1.25rem;
+    border: 1px solid var(--vcms-border);
+    box-shadow: 0 10px 15px -3px rgba(13, 59, 102, 0.1);
+    overflow: hidden;
+}
+
+.form-header {
+    background-color: var(--vcms-sidebar);
+    padding: 1.5rem;
+}
+
+.form-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--vcms-white);
+}
+
+.form-subtitle {
+    font-size: 0.75rem;
+    color: var(--vcms-canvas);
+    margin-top: 0.25rem;
+}
+
+.booking-form {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.form-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--vcms-sidebar);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+    font-family: inherit;
+    background-color: #f8fafc;
+    border: 1px solid var(--vcms-border);
+    border-radius: 0.5rem;
+    color: #334155;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.form-control:focus {
+    background-color: var(--vcms-white);
+    border-color: var(--vcms-sidebar);
+    box-shadow: 0 0 0 3px rgba(13, 59, 102, 0.15);
+}
+
+select.form-control {
+    cursor: pointer;
+}
+
+.form-row-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+/* ==========================================================================
+   Emergency Component (Maroon Red Highlight Block)
+   ========================================================================== */
+.emergency-container {
+    background-color: var(--emergency-bg);
+    border: 1px solid var(--emergency-border);
+    padding: 1rem;
+    border-radius: 0.75rem;
+}
+
+.emergency-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    height: 1.25rem;
+}
+
+.emergency-checkbox {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--emergency-text);
+    cursor: pointer;
+}
+
+.emergency-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.emergency-label {
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--emergency-text);
+    cursor: pointer;
+    user-select: none;
+}
+
+.emergency-description {
+    font-size: 0.75rem;
+    color: var(--emergency-subtext);
+    margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   Interactive Submission Controls
+   ========================================================================== */
+.submit-btn {
+    width: 100%;
+    background-color: var(--vcms-card);
+    color: var(--vcms-white);
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(11, 50, 87, 0.2);
+    transition: all 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: var(--vcms-sidebar);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 8px -1px rgba(13, 59, 102, 0.3);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   Empty Dashboard State Panel placeholder
+   ========================================================================== */
+.dashboard-panel {
+    background-color: rgba(255, 255, 255, 0.4);
+    border: 2px dashed rgba(13, 59, 102, 0.2);
+    border-radius: 1.25rem;
+    min-height: 400px;
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VCMS - Client Portal</title>
+    <link rel="stylesheet" href="clientstyle.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="vcms-body">
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="brand-svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z" />
+                </svg>
+            </span>
+            <div class="brand-text">
+                <h1 class="brand-title">VCMS Client Portal</h1>
+                <p class="brand-subtitle">Manage your pets and booking schedule</p>
+            </div>
+        </div>
+        <div class="nav-actions">
+            <span class="user-greeting">Welcome, Client Account</span>
+            <a href="login.html" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        
+        <section class="form-card">
+            <div class="form-header">
+                <h2 class="form-title">Book an Appointment</h2>
+                <p class="form-subtitle">Fill out the fields below to request a schedule slot.</p>
+            </div>
+
+            <form id="bookingForm" action="#" method="POST" class="booking-form">
+                
+                <div class="form-group">
+                    <label for="petSelect" class="form-label">Select Registered Pet</label>
+                    <select id="petSelect" name="pet_id" required class="form-control">
+                        <option value="" disabled selected>Choose a pet...</option>
+                        <option value="1">Max (Dog - Golden Retriever)</option>
+                        <option value="2">Luna (Cat - Persian)</option>
+                        <option value="3">Robin (Dog - Aspin)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">    
+                    <label for="serviceSelect" class="form-label">Clinic Service Type</label>
+                    <select id="serviceSelect" name="service_id" required class="form-control">
+                        <option value="" disabled selected>Choose a service...</option>
+                        <option value="checkup">General Checkup</option>
+                        <option value="grooming">Pet Grooming</option>
+                        <option value="package">Vaccination Package</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="vetSelect" class="form-label">Preferred Veterinarian Specialist</label>
+                    <select id="vetSelect" name="vet_type" required class="form-control">
+                        <option value="" disabled selected>Choose specialist type...</option>
+                        <option value="terrestrial">Terrestrial Companion (Dogs, Cats)</option>
+                        <option value="aerial">Aerial / Avian Specialist (Birds)</option>
+                        <option value="aquatic">Aquatic / Exotic Specialist</option>
+                    </select>
+                </div>
+
+                <div class="form-row-grid">
+                    <div class="form-group">
+                        <label for="bookingDate" class="form-label">Preferred Date</label>
+                        <input type="date" id="bookingDate" name="booking_date" required class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingTime" class="form-label">Preferred Time</label>
+                        <input type="time" id="bookingTime" name="booking_time" required class="form-control">
+                    </div>
+                </div>
+
+                <div class="emergency-container">
+                    <div class="emergency-layout">
+                        <div class="checkbox-wrapper">
+                            <input id="emergencyToggle" name="is_emergency" type="checkbox" class="emergency-checkbox">
+                        </div>
+                        <div class="emergency-text">
+                            <label for="emergencyToggle" class="emergency-label">🚨 Is this an Emergency?</label>
+                            <p class="emergency-description">Checking this flags your booking as an urgent priority for rapid front desk review.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Appointment Request
+                </button>
+            </form>
+        </section>
+
+        <section class="dashboard-panel">
+            </section>
+        
+    </main>
+
+</body>
+</html>

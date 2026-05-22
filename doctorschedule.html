@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VCMS - Veterinarian Schedule</title>
+    <link rel="stylesheet" href="doctorstyle.css">
+</head>
+<body class="vcms-body">
+
+    <nav class="vcms-navbar">
+        <div class="navbar-brand">
+            <span class="brand-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="brand-svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15a2.25 2.25 0 0 1 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V19.5a2.25 2.25 0 0 0 2.25 2.25h.502" />
+                </svg>
+            </span>
+            <div class="brand-text">
+                <h1 class="doctor-title">Dr. Alex Mercer's Console</h1>
+                <p class="doctor-subtitle">Attending Specialist — Terrestrial Companions</p>
+            </div>
+        </div>
+        <div class="navbar-actions">
+            <span class="badge badge-active">Active Shift</span>
+            <a href="login.html" class="sign-out-link">Sign Out</a>
+        </div>
+    </nav>
+
+    <main class="vcms-main-container">
+        
+        <div class="queue-header">
+            <div>
+                <h2 class="section-title">Today's Patient Queue</h2>
+                <p class="section-subtitle">Your prioritized operational appointments listed chronologically.</p>
+            </div>
+            <div class="current-date" id="currentDateDisplay">
+                May 17, 2026
+            </div>
+        </div>
+
+        <div class="table-card shadow-card">
+            <table class="queue-table">
+                <thead>
+                    <tr class="table-header-row">
+                        <th class="col-time">Time Slot</th>
+                        <th class="col-patient">Patient Name</th>
+                        <th class="col-owner">Owner / Client</th>
+                        <th class="col-service">Allocated Service</th>
+                        <th class="col-priority">Priority Level</th>
+                        <th class="col-actions">Medical Folders</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr class="row-critical">
+                        <td class="cell-time time-critical">01:15 PM</td>
+                        <td>
+                            <div class="patient-name">Rocky</div>
+                            <div class="patient-meta">Chihuahua • 3 Yrs</div>
+                        </td>
+                        <td class="owner-name">John Daniel Dalaota</td>
+                        <td class="service-name text-dark">Trauma Emergency</td>
+                        <td>
+                            <span class="badge badge-critical">Critical</span>
+                        </td>
+                        <td class="cell-actions">
+                            <button onclick="openMedicalHistory('Rocky', 'John Daniel', 'Dog (Chihuahua)')" class="btn btn-secondary">
+                                View History
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr class="row-standard">
+                        <td class="cell-time time-standard">02:30 PM</td>
+                        <td>
+                            <div class="patient-name">Bella</div>
+                            <div class="patient-meta">Poodle • 2 Yrs</div>
+                        </td>
+                        <td class="owner-name">Denn Paul Alavanza</td>
+                        <td class="service-name">General Checkup</td>
+                        <td>
+                            <span class="badge badge-routine">Routine</span>
+                        </td>
+                        <td class="cell-actions">
+                            <button onclick="openMedicalHistory('Bella', 'Denn Paul', 'Dog (Poodle)')" class="btn btn-secondary">
+                                View History
+                            </button>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+</html>

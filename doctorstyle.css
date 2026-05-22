@@ -1,0 +1,283 @@
+/* --- Global & Theme Variables --- */
+:root {
+    --color-canvas: #c6d5e3;       /* Ice Blue Page Background */
+    --color-navy-dark: #0b3257;    /* Midnight Blue elements */
+    --color-navy-sidebar: #0d3b66; /* Deep Navy Theme Accent */
+    --color-text-dark: #1e293b;
+    --color-text-muted: #64748b;
+    --color-border: #cbd5e1;
+    --color-critical-bg: #ef4444;
+    --color-critical-light: #fef2f2;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.vcms-body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--color-canvas); /* Changes from boring white to matching Ice Blue */
+    color: var(--color-text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Navigation Bar --- */
+.vcms-navbar {
+    background-color: #ffffff;
+    border-bottom: 2px solid var(--color-navy-sidebar);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand-icon-container {
+    padding: 0.5rem;
+    background-color: #f0f4f8;
+    color: var(--color-navy-sidebar);
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.brand-svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.doctor-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-navy-dark);
+}
+
+.doctor-subtitle {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.sign-out-link {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.sign-out-link:hover {
+    color: var(--color-navy-dark);
+}
+
+/* --- Layout Container --- */
+.vcms-main-container {
+    flex: 1;
+    max-width: 1000px;
+    width: 90%;
+    margin: 2rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.queue-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-navy-dark);
+}
+
+.section-subtitle {
+    font-size: 0.8rem;
+    color: #475569;
+}
+
+.current-date {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-navy-sidebar);
+    letter-spacing: 0.05em;
+}
+
+/* --- Table Card Element --- */
+.table-card {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+}
+
+.shadow-card {
+    box-shadow: 0 10px 25px -5px rgba(11, 50, 87, 0.1), 0 8px 10px -6px rgba(11, 50, 87, 0.1);
+}
+
+.queue-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.8rem;
+}
+
+.table-header-row {
+    background-color: #f1f5f9;
+    border-bottom: 2px solid #e2e8f0;
+    color: var(--color-navy-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.queue-table th, 
+.queue-table td {
+    padding: 1rem;
+}
+
+/* Column Dimensions */
+.col-time { width: 15%; }
+.col-patient { width: 22%; }
+.col-owner { width: 23%; }
+.col-service { width: 20%; }
+.col-priority { width: 10%; }
+.col-actions { width: 10%; text-align: right; }
+
+/* --- Row Styles --- */
+.row-critical {
+    background-color: var(--color-critical-light);
+}
+
+.row-standard {
+    background-color: #ffffff;
+    transition: background-color 0.2s ease;
+}
+
+.row-standard:hover {
+    background-color: #f8fafc;
+}
+
+.queue-table tbody tr:not(:last-child) {
+    border-bottom: 1px solid #edf2f7;
+}
+
+/* --- Cell Typography --- */
+.cell-time {
+    font-weight: 700;
+}
+
+.time-critical {
+    color: #b91c1c;
+}
+
+.time-standard {
+    color: var(--color-text-muted);
+}
+
+.patient-name {
+    font-weight: 700;
+    color: var(--color-navy-dark);
+}
+
+.patient-meta {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    margin-top: 0.15rem;
+}
+
+.owner-name {
+    color: #334155;
+    font-weight: 500;
+}
+
+.service-name {
+    color: #475569;
+}
+
+.text-dark {
+    font-weight: 600;
+    color: var(--color-text-dark);
+}
+
+/* --- Badges --- */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-active {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+}
+
+.badge-critical {
+    background-color: var(--color-critical-bg);
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    animation: pulseshimmer 2s infinite ease-in-out;
+}
+
+.badge-routine {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+/* --- Action Buttons --- */
+.cell-actions {
+    text-align: right;
+}
+
+.btn {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: var(--color-navy-sidebar);
+    border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-navy-dark);
+    color: #ffffff;
+    border-color: var(--color-navy-dark);
+}
+
+/* --- Micro-Animations --- */
+@keyframes pulseshimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VCMS - Register Pet Entry</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vcms: {
+                            canvas: '#c6d5e3',   /* Ice Blue Page Background */
+                            sidebar: '#0d3b66',  /* Deep Navy Header */
+                            banner: '#63849c',   /* Slate Blue Focus Ring */
+                            card: '#0b3257',     /* Midnight Blue Button */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-vcms-canvas min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-xl overflow-hidden flex flex-col border border-slate-300 my-4">
+        
+        <div class="bg-vcms-sidebar p-6 text-white text-center">
+            <div class="flex justify-center items-center space-x-2 mb-1">
+                <span class="p-1.5 bg-white/10 rounded-lg text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5">
+                        <path d="M12 14c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-4.5-2.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5-1.5.67-1.5 1.5.67 1.5 1.5 1.5zm9 0c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5-1.5.67-1.5 1.5.67 1.5 1.5 1.5zm-4.5-5c.83 0 1.5-.67 1.5-1.5S12.83 2.5 12 2.5s-1.5.67-1.5 1.5.67 1.5 1.5 1.5zM12 22c3.5 0 7-2.5 7-6.5 0-2-1.5-3.5-3.5-3.5-1.5 0-2.5 1-3.5 2-1-1-2-2-3.5-2C6.5 12 5 13.5 5 15.5 5 19.5 8.5 22 12 22z"/>
+                    </svg>
+                </span>
+                <h1 class="text-xl font-bold tracking-tight">VCMS Patient Registry</h1>
+            </div>
+            <p class="text-xs text-slate-300 font-medium">Step 2: Register your alaga details into the clinic database</p>
+        </div>
+
+        <form action="./login.html" method="POST" class="p-6 space-y-4">
+            
+            <div>
+                <label class="block text-xs font-bold text-vcms-sidebar uppercase tracking-wider mb-1">Pet Name</label>
+                <input type="text" name="pet_name" required placeholder="e.g., Rocky, Milo, Bella" class="w-full px-3 py-2 bg-slate-50 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-vcms-banner focus:outline-none transition-all">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-bold text-vcms-sidebar uppercase tracking-wider mb-1">Age (Years/Months)</label>
+                    <input type="text" name="pet_age" required placeholder="e.g., 3 Years" class="w-full px-3 py-2 bg-slate-50 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-vcms-banner focus:outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-vcms-sidebar uppercase tracking-wider mb-1">Gender</label>
+                    <select name="pet_gender" required class="w-full px-3 py-2 bg-slate-50 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-vcms-banner focus:outline-none transition-all text-slate-700 font-medium">
+                        <option value="" disabled selected>Select Gender...</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Unknown">Unknown</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-vcms-sidebar uppercase tracking-wider mb-1">Breed / Common Species Name</label>
+                <input type="text" name="pet_breed" required placeholder="e.g., Shih Tzu, Persian Cat, Goldfish" class="w-full px-3 py-2 bg-slate-50 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-vcms-banner focus:outline-none transition-all">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-vcms-sidebar uppercase tracking-wider mb-1">Environmental Classification Type</label>
+                <select name="pet_type" required class="w-full px-3 py-2 bg-slate-50 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-vcms-banner focus:outline-none transition-all text-slate-700 font-medium">
+                    <option value="" disabled selected>Select biological ecosystem node...</option>
+                    <option value="Aerial">Aerial (Birds, winged pets)</option>
+                    <option value="Aquatic">Aquatic (Fish, marine life)</option>
+                    <option value="Terrestrial">Terrestrial (Dogs, cats, land animals)</option>
+                </select>
+            </div>
+
+            <div class="pt-2">
+                <button type="submit" class="w-full bg-vcms-card hover:bg-vcms-sidebar text-white text-xs font-bold py-2.5 rounded-lg shadow-md transition-all uppercase tracking-wider">
+                    Commit Pet & Complete Registration
+                </button>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex flex-col items-center space-y-2 text-xs">
+                <a href="./login.html" class="text-slate-500 font-medium hover:text-vcms-sidebar hover:underline transition-all">
+                    Skip pet registration for now, go straight to login
+                </a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
